@@ -13,6 +13,3 @@ The repository contains the parallel layer only, so it does not build on its own
 - Race conditions, barriers and reductions in OpenMP.
 - Partitioning data so threads do not need locks, and how communication and synchronisation limit speed-up.
 - Thread binding and NUMA effects on timing stability.
-
-## Use of AI
-Claude Code helped with this work. In the OpenMP version I wrote the first implementations and it reviewed them and pointed out bugs. In the MPI version it proposed and implemented the distributed design and the data structures; I reviewed the code, asked it to explain each part, and decided which changes to keep.
