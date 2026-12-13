@@ -1,15 +1,13 @@
 # Parallel Byte-Pair Encoding
 
-Byte-pair encoding, the tokenisation step used by many language models, on multi-gigabyte text in C++.
-
-This repository holds the parallel parts I submitted for university coursework. The surrounding framework (input handling, sequential reference, build files and tests) was provided by the course and is not included, so the code here does not build on its own.
+Byte-pair encoding (BPE) is the tokenisation step used by many language models: it repeatedly finds the most frequent pair of adjacent symbols and merges it into a new token. This C++ code runs that process in parallel on multi-gigabyte text.
 
 | Folder | What it does |
 |---|---|
-| `openmp/` | Shared-memory version for one node |
-| `mpi-openmp/` | Hybrid MPI processes and OpenMP threads, with uneven thread counts per process |
+| `openmp/` | Counts words and performs merges with OpenMP threads on one machine |
+| `mpi-openmp/` | Splits the text across MPI processes, each with its own threads, and merges pair counts between them every round |
 
-The parallel output had to match the sequential reference byte for byte.
+The repository contains the parallel layer only, so it does not build on its own. The parallel output was required to match a single-threaded run byte for byte.
 
 ## What I learned
 - Race conditions, barriers and reductions in OpenMP.
@@ -17,4 +15,4 @@ The parallel output had to match the sequential reference byte for byte.
 - Thread binding and NUMA effects on timing stability.
 
 ## Use of AI
-Claude Code helped with this work. In the OpenMP project I wrote the first versions and it reviewed them and pointed out bugs. In the MPI project it proposed and implemented the distributed design and the data structures; I reviewed the code, asked it to explain each part, and decided which changes to keep.
+Claude Code helped with this work. In the OpenMP version I wrote the first implementations and it reviewed them and pointed out bugs. In the MPI version it proposed and implemented the distributed design and the data structures; I reviewed the code, asked it to explain each part, and decided which changes to keep.
