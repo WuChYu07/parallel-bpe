@@ -61,8 +61,7 @@ inline std::uint64_t hasless_any(std::uint64_t x, unsigned limit) {
     return (x - ones * limit) & ~x & (ones * 128);
 }
 
-// Each round merges this many pairs, chosen together (the specification's
-// rule; src/task2.cpp's kMergeBudget).
+// Each round merges this many pairs, chosen together.
 constexpr std::size_t kMergeBudget = 256;
 
 // A word's record in the Task 1 exchange: hash, count, length, then the bytes.
@@ -584,7 +583,7 @@ void parallel_task1(std::vector<Byte>& input, Results& results) {
 // eligible pairs, counted over ALL ranks, and each rank then merges its own
 // occurrences of those 256 before the next round selects again.
 // The 256 are a snapshot, chosen before any of them is merged -- not the single
-// best pair merged one at a time, which is the sequential rule src/task2.cpp
+// best pair merged one at a time, which is the rule the sequential version
 // provides.
 void parallel_task2(const std::vector<CharSplit>& splits, Results& results) {
     if (comm::active() && g_distributed) {
